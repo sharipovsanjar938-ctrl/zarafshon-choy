@@ -11,6 +11,8 @@ const burger = $("burger");
 const nav = $("nav");
 
 function setMenu(open) {
+  if (!burger || !nav) return;
+
   nav.classList.toggle("open", open);
   burger.setAttribute("aria-expanded", String(open));
   burger.setAttribute(
@@ -19,33 +21,34 @@ function setMenu(open) {
   );
 }
 
-burger.addEventListener("click", () => {
-  setMenu(!nav.classList.contains("open"));
-});
+if (burger && nav) {
+  burger.addEventListener("click", () => {
+    setMenu(!nav.classList.contains("open"));
+  });
 
-nav.addEventListener("click", (e) => {
-  if (e.target.closest("a")) {
+  nav.addEventListener("click", (e) => {
+    if (e.target.closest("a")) {
+      setMenu(false);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      setMenu(false);
+      burger.focus();
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".header")) {
+      setMenu(false);
+    }
+  });
+
+  window.matchMedia("(min-width: 761px)").addEventListener("change", () => {
     setMenu(false);
-  }
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    setMenu(false);
-    burger.focus();
-  }
-});
-
-document.addEventListener("click", (e) => {
-  if (!e.target.closest(".header")) {
-    setMenu(false);
-  }
-});
-
-window.matchMedia("(min-width: 761px)").addEventListener("change", () => {
-  setMenu(false);
-});
-
+  });
+}
 
 /* =========================
    SAVAT
@@ -55,7 +58,7 @@ let cart = {};
 
 try {
   cart = JSON.parse(localStorage.getItem("cart")) || {};
-} catch {
+} catch (error) {
   cart = {};
 }
 
@@ -63,10 +66,15 @@ const total = () =>
   Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
 
 function renderCart(announce) {
-  $("cartCount").textContent = total();
+  const cartCount = $("cartCount");
+  const live = $("live");
 
-  if (announce) {
-    $("live").textContent = announce;
+  if (cartCount) {
+    cartCount.textContent = total();
+  }
+
+  if (announce && live) {
+    live.textContent = announce;
   }
 
   try {
@@ -80,24 +88,31 @@ document.querySelectorAll(".add").forEach((btn) => {
   btn.addEventListener("click", () => {
     const name = btn.dataset.name;
 
+    if (!name) return;
+
     cart[name] = (cart[name] || 0) + 1;
 
     renderCart(`${name} savatga qo'shildi. Jami: ${total()}`);
   });
 });
 
-$("cart").addEventListener("click", () => {
-  const items = Object.entries(cart)
-    .map(([name, quantity]) => `${name} × ${quantity}`)
-    .join(", ");
+const cartButton = $("cart");
 
-  if (items) {
-    $("msg").value = "Buyurtma: " + items;
-  }
-});
+if (cartButton) {
+  cartButton.addEventListener("click", () => {
+    const items = Object.entries(cart)
+      .map(([name, quantity]) => `${name} × ${quantity}`)
+      .join(", ");
+
+    const msg = $("msg");
+
+    if (items && msg) {
+      msg.value = "Buyurtma: " + items;
+    }
+  });
+}
 
 renderCart();
-
 
 /* =========================
    BUYURTMA FORMASI
@@ -105,7 +120,7 @@ renderCart();
 
 const form = $("form");
 const statusEl = $("status");
-const btn = $("submitBtn");
+const submitBtn = $("submitBtn");
 
 const fields = {
   name: $("name"),
@@ -113,7 +128,13 @@ const fields = {
 };
 
 function setError(field, message) {
-  $(field.id + "Err").textContent = message;
+  if (!field) return;
+
+  const errorElement = $(field.id + "Err");
+
+  if (errorElement) {
+    errorElement.textContent = message;
+  }
 
   field.setAttribute(
     "aria-invalid",
@@ -122,9 +143,8 @@ function setError(field, message) {
 }
 
 function validate() {
-  const digits = fields.phone.value.replace(/\D/g, "");
-
   const nameOk = fields.name.value.trim().length >= 2;
+  const digits = fields.phone.value.replace(/\D/g, "");
 
   const phoneOk =
     digits.length === 9 ||
@@ -149,104 +169,99 @@ function validate() {
 }
 
 function say(message, isError = false) {
+  if (!statusEl) return;
+
   statusEl.textContent = message;
   statusEl.classList.toggle("is-error", isError);
 }
-
 
 /* =========================
    TELEGRAMGA BUYURTMA YUBORISH
 ========================= */
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+if (form && submitBtn && fields.name && fields.phone) {
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-  say("");
+    say("");
 
-  const bad = validate();
+    const bad = validate();
 
-  if (bad) {
-    bad.focus();
-    return;
-  }
-
-  const data = new FormData(form);
-
-  // Spamdan himoya
-  if (data.get("website")) {
-    return;
-  }
-
-  const order = {
-    name: fields.name.value.trim(),
-    phone: fields.phone.value.trim(),
-    message: $("msg").value.trim(),
-
-    items: Object.entries(cart).map(([name, quantity]) => ({
-      name,
-      quantity
-    }))
-  };
-
-  btn.disabled = true;
-  btn.textContent = "Yuborilmoqda...";
-
-  try {
-    const response = await fetch("/api/order", {
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json"
-      },
-
-      body: JSON.stringify(order)
-    });
-
-    const result = await response.json();
-
-    if (!response.ok || !result.ok) {
-      throw new Error(
-        result.error || "Buyurtma yuborilmadi"
-      );
+    if (bad) {
+      bad.focus();
+      return;
     }
 
-    say(
-      `Rahmat, ${order.name}! Buyurtmangiz yuborildi.`
-    );
+    const order = {
+      name: fields.name.value.trim(),
+      phone: fields.phone.value.trim(),
+      message: $("msg") ? $("msg").value.trim() : "",
+      items: Object.entries(cart).map(([name, quantity]) => ({
+        name,
+        quantity
+      }))
+    };
 
-    form.reset();
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Yuborilmoqda...";
 
-    cart = {};
-    renderCart();
+    try {
+      const response = await fetch("/api/order", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(order)
+      });
 
-  } catch (error) {
-    console.error("Buyurtma xatosi:", error);
+      const result = await response.json();
 
-    say(
-      "Xatolik: buyurtma yuborilmadi. Qayta urinib ko'ring.",
-      true
-    );
+      if (!response.ok || !result.ok) {
+        throw new Error(
+          result.error || "Buyurtma yuborilmadi"
+        );
+      }
 
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Yuborish";
-  }
-});
+      say(`Rahmat, ${order.name}! Buyurtmangiz yuborildi.`);
 
+      form.reset();
+
+      cart = {};
+      renderCart();
+
+    } catch (error) {
+      console.error("Buyurtma xatosi:", error);
+
+      say(
+        "Xatolik: buyurtma yuborilmadi. Qayta urinib ko'ring.",
+        true
+      );
+
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Yuborish";
+    }
+  });
+}
 
 /* =========================
    XATOLARNI TOZALASH
 ========================= */
 
 Object.values(fields).forEach((field) => {
+  if (!field) return;
+
   field.addEventListener("input", () => {
     setError(field, "");
   });
 });
 
-
 /* =========================
    YIL
 ========================= */
 
-$("year").textContent = new Date().getFullYear();
+const year = $("year");
+
+if (year) {
+  year.textContent = new Date().getFullYear();
+}
