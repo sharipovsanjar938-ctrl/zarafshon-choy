@@ -1,47 +1,45 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#12302E">
   <title>Zarafshon Choy — tog'dan kelgan choy</title>
-  <meta name="description" content="Zarafshon Choy: yashil, qora va gulli choylar. Buyurtma bering, 2 kun ichida yetkazamiz.">
-  <meta property="og:title" content="Zarafshon Choy — tog'dan kelgan choy">
-  <meta property="og:description" content="Kichik fermerlardan to'g'ridan-to'g'ri olingan choy.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23F0A81C'/%3E%3Cpath d='M8 24C8 12 14 8 24 8c0 10-4 16-16 16z' fill='%232F7D5B'/%3E%3C/svg%3E">
+  <meta name="description" content="Zarafshon Choy: yashil, qora va gulli choylar. Buyurtma bering, uyingizga yetkazamiz.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip" href="#asosiy">Asosiy mazmunga o'tish</a>
 
   <header class="header">
     <a class="logo" href="#">Zarafshon Choy</a>
-    <nav class="nav" id="nav" aria-label="Asosiy menyu">
+    <button class="burger" id="burger" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="nav">Menyu</button>
+    <nav class="nav" id="nav">
       <a href="#mahsulotlar">Choylar</a>
       <a href="#haqimizda">Biz haqimizda</a>
       <a href="#aloqa">Aloqa</a>
+      <button class="cart" id="cartButton" type="button" aria-haspopup="dialog" aria-controls="cartPanel" aria-expanded="false">
+        Savat: <b id="cartCount">0</b>
+      </button>
     </nav>
-    <a class="cart" href="#aloqa" id="cart">Savat: <b id="cartCount">0</b></a>
-    <button class="burger" id="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menyuni ochish">Menyu</button>
-    <span class="sr-only" id="live" aria-live="polite"></span>
   </header>
 
-  <main id="asosiy">
+  <main>
     <section class="hero">
       <div class="hero-text">
         <h1>Tog'dan kelgan choy, har kuni stolingizda</h1>
-        <p>Choyni kichik fermerlardan to'g'ridan-to'g'ri olamiz, o'zimiz qadoqlaymiz va 2 kun ichida yetkazamiz.</p>
+        <p>Biz choyni kichik fermerlardan to'g'ridan-to'g'ri olamiz, o'zimiz qadoqlaymiz va 2 kun ichida yetkazamiz.</p>
         <div class="hero-actions">
           <a class="btn" href="#mahsulotlar">Choy tanlash</a>
           <a class="link" href="#aloqa">Savol berish</a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <div class="sun"></div><div class="leaf l1"></div><div class="leaf l2"></div>
+        <div class="sun"></div>
+        <div class="leaf l1"></div>
+        <div class="leaf l2"></div>
       </div>
     </section>
 
@@ -49,27 +47,36 @@
       <h2>Bizning choylar</h2>
       <ul class="products">
         <li class="product">
-          <div><h3>Zarafshon yashil</h3><p>Yengil, o'tsimon ta'm. Ertalab uchun.</p></div>
-          <span class="price">45 000 so'm / 100 g</span>
-          <button class="btn small add" type="button" data-name="Zarafshon yashil" aria-label="Zarafshon yashil choyni savatga qo'shish">Savatga qo'shish</button>
+          <div>
+            <h3>Zarafshon yashil</h3>
+            <p>Yengil, o'tsimon ta'm. Ertalab uchun.</p>
+          </div>
+          <span class="price" data-price="45000">45 000 so'm / 100 g</span>
+          <button class="btn small add" type="button" data-id="green" data-name="Zarafshon yashil" data-price="45000">Savatga qo'shish</button>
         </li>
         <li class="product">
-          <div><h3>Qora tog' choyi</h3><p>Quyuq va to'q rang, sutsiz ichiladi.</p></div>
-          <span class="price">38 000 so'm / 100 g</span>
-          <button class="btn small add" type="button" data-name="Qora tog' choyi" aria-label="Qora tog' choyini savatga qo'shish">Savatga qo'shish</button>
+          <div>
+            <h3>Qora tog' choyi</h3>
+            <p>Quyuq va to'q rang, sutsiz ichiladi.</p>
+          </div>
+          <span class="price" data-price="38000">38 000 so'm / 100 g</span>
+          <button class="btn small add" type="button" data-id="mountain-black" data-name="Qora tog' choyi" data-price="38000">Savatga qo'shish</button>
         </li>
         <li class="product">
-          <div><h3>Gulli aralashma</h3><p>Yasmin va na'matak bilan, oqshom uchun.</p></div>
-          <span class="price">52 000 so'm / 100 g</span>
-          <button class="btn small add" type="button" data-name="Gulli aralashma" aria-label="Gulli aralashmani savatga qo'shish">Savatga qo'shish</button>
+          <div>
+            <h3>Gulli aralashma</h3>
+            <p>Yasmin va na'matak bilan, oqshom uchun.</p>
+          </div>
+          <span class="price" data-price="52000">52 000 so'm / 100 g</span>
+          <button class="btn small add" type="button" data-id="flower" data-name="Gulli aralashma" data-price="52000">Savatga qo'shish</button>
         </li>
       </ul>
     </section>
 
-    <section class="section" id="haqimizda">
+    <section class="section about" id="haqimizda">
       <h2>Biz haqimizda</h2>
       <div class="about-grid">
-        <p>Zarafshon Choy 2019-yilda oilaviy ish sifatida boshlangan. Har bir partiyani o'zimiz tatib ko'ramiz va faqat yoqqanini sotamiz.</p>
+        <p>Zarafshon Choy 2019-yilda oilaviy ish sifatida boshlangan. Biz har bir partiyani o'zimiz tatib ko'ramiz va faqat yoqqanini sotamiz.</p>
         <ul class="facts">
           <li><b>12 ta</b> hamkor fermer</li>
           <li><b>2 kun</b> ichida yetkazish</li>
@@ -81,28 +88,42 @@
     <section class="section" id="aloqa">
       <h2>Buyurtma yoki savol</h2>
       <form class="form" id="form" novalidate>
-        <label for="name">Ismingiz
-          <input type="text" id="name" name="name" autocomplete="name" aria-describedby="nameErr">
-          <small class="error" id="nameErr"></small>
+        <label>Ismingiz
+          <input type="text" id="name" name="name" autocomplete="name" aria-describedby="nameErr" aria-invalid="false">
+          <small class="error" id="nameErr" aria-live="polite"></small>
         </label>
-        <label for="phone">Telefon raqamingiz
-          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+998 90 123 45 67" aria-describedby="phoneErr">
-          <small class="error" id="phoneErr"></small>
+        <label>Telefon raqamingiz
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+998 90 123 45 67" aria-describedby="phoneHint phoneErr" aria-invalid="false">
+          <small class="hint" id="phoneHint">Masalan: +998 90 123 45 67</small>
+          <small class="error" id="phoneErr" aria-live="polite"></small>
         </label>
-        <label for="msg">Xabar
-          <textarea id="msg" name="msg" rows="4"></textarea>
+        <label>Xabar
+          <textarea id="msg" name="msg" rows="4" aria-label="Xabaringiz"></textarea>
         </label>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn" type="submit" id="submitBtn">Yuborish</button>
-        <p class="status" id="status" role="status"></p>
+        <button class="btn" type="submit">Yuborish</button>
+        <p class="success" id="success" role="status"></p>
       </form>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© <span id="year">2026</span> Zarafshon Choy. Barcha huquqlar himoyalangan.</p>
+    <p>© <span id="year"></span> Zarafshon Choy. Barcha huquqlar himoyalangan.</p>
+    <p class="creator">Designed &amp; Developed by <strong>Sharipov Sanjar</strong></p>
   </footer>
 
-  <script src="script.js" defer></script>
+  <div class="cart-overlay" id="cartOverlay" hidden></div>
+  <aside class="cart-panel" id="cartPanel" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" inert>
+    <div class="cart-header">
+      <h2 id="cartTitle">Savat</h2>
+      <button class="cart-close" id="cartClose" type="button" aria-label="Savatni yopish">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <strong>Jami: <span id="cartTotal">0 so'm</span></strong>
+      <button class="btn" id="checkoutButton" type="button">Buyurtma berish</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
 </body>
 </html>
