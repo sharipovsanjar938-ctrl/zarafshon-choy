@@ -168,3 +168,14 @@ button { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+.creator {
+  margin-top: .2rem;
+  color: var(--muted);
+  font-size: .85rem;
+  letter-spacing: .02em;
+}
+
+.creator strong {
+  color: var(--leaf);
+  font-weight: 700;
+}
