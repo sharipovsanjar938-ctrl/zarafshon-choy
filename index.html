@@ -1,217 +1,210 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zarafshon Choy — tog'dan kelgan choy</title>
-  <meta name="description" content="Zarafshon Choy: yashil, qora va gulli choylar. Buyurtma bering, uyingizga yetkazamiz.">
+  <meta name="theme-color" content="#f8f6f1">
+  <title>Zarafshon Drinks — Har bir qultumda yangi taassurot</title>
+  <meta name="description" content="Zarafshon Drinks — choy, kofe va turli ichimliklar. Har bir qultumda yangi taassurot. Sevimli ichimligingizni tanlang va buyurtma bering.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip" href="#mahsulotlar">Katalogga o'tish</a>
 
   <header class="header">
-    <a class="logo" href="#">Zarafshon Choy</a>
+    <a class="logo" href="#" aria-label="Zarafshon Drinks bosh sahifa">
+      <span class="logo-mark" aria-hidden="true">Z</span>
+      <span>Zarafshon <span class="logo-light">Drinks</span></span>
+    </a>
 
-    <button class="burger" id="burger"
-      aria-label="Menyuni ochish"
-      aria-expanded="false"
-      aria-controls="nav">
+    <button class="burger" id="burger" type="button"
+      aria-label="Menyuni ochish" aria-expanded="false" aria-controls="nav">
       Menyu
     </button>
 
-    <nav class="nav" id="nav">
-      <a href="#mahsulotlar">Choylar</a>
+    <nav class="nav" id="nav" aria-label="Asosiy menyu">
+      <a href="#mahsulotlar">Katalog</a>
       <a href="#haqimizda">Biz haqimizda</a>
       <a href="#aloqa">Aloqa</a>
-
-      <button class="cart" id="cart" type="button">
-        Savat: <b id="cartCount">0</b>
+      <button class="cart" id="cart" type="button" aria-label="Savat, mahsulotlar soni: 0">
+        Savat <span class="cart-count" id="cartCount">0</span>
       </button>
     </nav>
   </header>
 
   <main>
-
     <section class="hero">
-      <div class="hero-text">
-        <h1>Tog'dan kelgan choy, har kuni stolingizda</h1>
-
-        <p>
-          Biz choyni kichik fermerlardan to'g'ridan-to'g'ri olamiz,
-          o'zimiz qadoqlaymiz va 2 kun ichida yetkazamiz.
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Har kuni o'zingizga vaqt ajrating</p>
+        <h1>Har bir qultumda <em>yangi taassurot</em></h1>
+        <p class="hero-description">
+          Tog' choyidan sevimli kofeingizgacha — kayfiyatingizga mos ichimliklar
+          Zarafshon Drinks'da.
         </p>
+        <a class="btn" href="#mahsulotlar">Ichimliklarni tanlash <span aria-hidden="true">↗</span></a>
+        <div class="hero-note"><span class="note-dot"></span> Choy · Kofe · Yana ko'p sevimlilar</div>
+      </div>
+      <div class="hero-photo">
+        <img
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85"
+          alt="Yog'och stolda choy va kofe ichimliklari"
+          fetchpriority="high">
+        <div class="photo-caption"><span>Yaxshi kun</span><b>yaxshi qultumdan boshlanadi.</b></div>
+        <span class="photo-index" aria-hidden="true">01 / 04</span>
+      </div>
+    </section>
 
-        <div class="hero-actions">
-          <a class="btn" href="#mahsulotlar">Choy tanlash</a>
-          <a class="link" href="#aloqa">Savol berish</a>
+    <section class="section catalog" id="mahsulotlar">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> Siz uchun tanlangan</p>
+          <h2>Ichimliklar katalogi</h2>
+        </div>
+        <p class="section-intro">Bugun qaysi ta'mni tanlaysiz?</p>
+      </div>
+
+      <div class="catalog-tools">
+        <div class="filters" role="group" aria-label="Kategoriya bo'yicha filtrlash">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Barchasi <span>15</span></button>
+          <button class="filter" type="button" data-filter="tea" aria-pressed="false">Choy</button>
+          <button class="filter" type="button" data-filter="coffee" aria-pressed="false">Kofe</button>
+          <button class="filter" type="button" data-filter="cold" aria-pressed="false">Sovuq ichimliklar</button>
+          <button class="filter" type="button" data-filter="special" aria-pressed="false">Maxsus</button>
+        </div>
+        <label class="search">
+          <span class="sr-only">Ichimlik qidirish</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 4.5 4.5"></path>
+          </svg>
+          <input id="productSearch" type="search" placeholder="Ichimlik qidirish..." autocomplete="off">
+        </label>
+      </div>
+
+      <p class="results-count" id="resultsCount" aria-live="polite">15 ta ichimlik</p>
+      <ul class="products" id="products">
+        <li class="product" data-category="tea">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=80" alt="Ko'k choy piyolasi va choy barglari" loading="lazy"></div>
+          <div class="product-info"><span class="product-category">Choy</span><h3>Ko'k choy</h3><p>Yumshoq va tetiklantiruvchi ta'm — kunni yengil boshlash uchun.</p><div class="product-bottom"><span class="price">Tez orada</span><button class="add" type="button" data-id="green-tea" data-name="Ko'k choy" aria-label="Ko'k choyni savatga qo'shish">Savatga <span aria-hidden="true">+</span></button></div></div>
+        </li>
+        <li class="product" data-category="tea">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80" alt="Qora choy damlamasi" loading="lazy"></div>
+          <div class="product-info"><span class="product-category">Choy</span><h3>Qora choy</h3><p>To'laqonli, boy ta'mli klassika — har qanday fursatga mos.</p><div class="product-bottom"><span class="price">Tez orada</span><button class="add" type="button" data-id="black-tea" data-name="Qora choy" aria-label="Qora choyni savatga qo'shish">Savatga <span aria-hidden="true">+</span></button></div></div>
+        </li>
+        <li class="product" data-category="tea">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80" alt="An'anaviy piyolada tog' choyi" loading="lazy"></div>
+          <div class="product-info"><span class="product-category">Choy</span><h3>Tog' choyi</h3><p>Tabiat ifori va tog' havosini eslatuvchi xushbo'y damlama.</p><div class="product-bottom"><span class="price">Tez orada</span><button class="add" type="button" data-id="mountain-tea" data-name="Tog' choyi" aria-label="Tog' choyini savatga qo'shish">Savatga <span aria-hidden="true">+</span></button></div></div>
+        </li>
+        <li class="product" data-category="tea">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?auto=format&fit=crop&w=800&q=80" alt="Mevalar bilan tayyorlangan choy" loading="lazy"></div>
+          <div class="product-info"><span class="product-category">Choy</span><h3>Mevali choy</h3><p>Mevalarning tabiiy shirinligi bilan yorqin va xushbo'y aralashma.</p><div class="product-bottom"><span class="price">Tez orada</span><button class="add" type="button" data-id="fruit-tea" data-name="Mevali choy" aria-label="Mevali choyni savatga qo'shish">Savatga <span aria-hidden="true">+</span></button></div></div>
+        </li>
+
+        <li class="product" data-category="coffee">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80" alt="Yangi damlangan espresso" loading="lazy"></div>
+          <div class="product-info"><span class="product-category">Kofe</span><h3>Espresso</h3><p>Qisqa, kuchli va mazali — haqiqiy kofe ixlosmandlari uchun.</p><div class="product-bottom"><span class="price">Tez orada</span><button class="add" type="button" data-id="espresso" data-name="Espresso" aria-label="Espressoni savatga qo'shish">Savatga <span aria-hidden="true">+</span></button></div></div>
+        </li>
+        <li class="product" data-category="coffee">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=80" alt="Qora Americano kofesi" loading="lazy"></div>
+          <div class="product-info"><span class="product-category">Kofe</span><h3>Americano</h3><p>Mayinroq ichimlikni xush ko'ruvchilar uchun sof kofe ta'mi.</p><div class="product-bottom"><span class="price">Tez orada</span><button class="add" type="button" data-id="americano" data-name="Americano" aria-label="Americanoni savatga qo'shish">Savatga <span aria-hidden="true">+</span></button></div></div>
+        </li>
+        <li class="product" data-category="coffee">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80" alt="Ko'pikli cappuccino" loading="lazy"></div>
+          <div class="product-info"><span class="product-category">Kofe</span><h3>Cappuccino</h3><p>Espresso, sut va mayin ko'pikning uyg'un uchrashuvi.</p><div class="product-bottom"><span class="price">Tez orada</span><button class="add" type="button" data-id="cappuccino" data-name="Cappuccino" aria-label="Cappuccinoni savatga qo'shish">Savatga <span aria-hidden="true">+</span></button></div></div>
+        </li>
+        <li class="product" data-category="coffee">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80" alt="Sutli latte kofesi" loading="lazy"></div>
+          <div class="product-info"><span class="product-category">Kofe</span><h3>Latte</h3><p>Espresso va ipakdek yumshoq sut — sokin lahzalar uchun.</p><div class="product-bottom"><span class="price">Tez orada</span><button class="add" type="button" data-id="latte" data-name="Latte" aria-label="Latteni savatga qo'shish">Savatga <span aria-hidden="true">+</span></button></div></div>
+        </li>
+        <li class="product" data-category="coffee">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=800&q=80" alt="Shokoladli mocha kofesi" loading="lazy"></div>
+          <div class="product-info"><span class="product-category">Kofe</span><h3>Mocha</h3><p>Kofe va shokoladning yoqimli, nafis uyg'unligi.</p><div class="product-bottom"><span class="price">Tez orada</span><button class="add" type="button" data-id="mocha" data-name="Mocha" aria-label="Mochani savatga qo'shish">Savatga <span aria-hidden="true">+</span></button></div></div>
+        </li>
+
+        <li class="product" data-category="cold">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80" alt="Muz va limon bo'laklari bilan limonad" loading="lazy"></div>
+          <div class="product-info"><span class="product-category">Sovuq ichimlik</span><h3>Limonad</h3><p>Limonning nordon-shirin ta'mi bilan chanqoqni yengil qondiring.</p><div class="product-bottom"><span class="price">Tez orada</span><button class="add" type="button" data-id="lemonade" data-name="Limonad" aria-label="Limonadni savatga qo'shish">Savatga <span aria-hidden="true">+</span></button></div></div>
+        </li>
+        <li class="product" data-category="cold">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80" alt="Yalpiz va laymli sovuq mojito" loading="lazy"></div>
+          <div class="product-info"><span class="product-category">Sovuq ichimlik</span><h3>Mojito</h3><p>Yalpiz, laym va muzning tetiklantiruvchi uyg'unligi.</p><div class="product-bottom"><span class="price">Tez orada</span><button class="add" type="button" data-id="mojito" data-name="Mojito" aria-label="Mojitoni savatga qo'shish">Savatga <span aria-hidden="true">+</span></button></div></div>
+        </li>
+        <li class="product" data-category="cold">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80" alt="Muzli choy va limon" loading="lazy"></div>
+          <div class="product-info"><span class="product-category">Sovuq ichimlik</span><h3>Ice tea</h3><p>Sovuq damlangan choy — issiq kunlardagi yoqimli tanaffus.</p><div class="product-bottom"><span class="price">Tez orada</span><button class="add" type="button" data-id="ice-tea" data-name="Ice tea" aria-label="Ice tea ichimligini savatga qo'shish">Savatga <span aria-hidden="true">+</span></button></div></div>
+        </li>
+        <li class="product" data-category="cold">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80" alt="Qulupnayli milkshake stakani" loading="lazy"></div>
+          <div class="product-info"><span class="product-category">Sovuq ichimlik</span><h3>Milkshake</h3><p>Quyuq, qaymoqli va bolalikni eslatuvchi shirin lazzat.</p><div class="product-bottom"><span class="price">Tez orada</span><button class="add" type="button" data-id="milkshake" data-name="Milkshake" aria-label="Milkshakeni savatga qo'shish">Savatga <span aria-hidden="true">+</span></button></div></div>
+        </li>
+
+        <li class="product" data-category="special">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1517578239113-b03992dcdd25?auto=format&fit=crop&w=800&q=80" alt="Issiq kakao ichimligi" loading="lazy"></div>
+          <div class="product-info"><span class="product-category">Maxsus ichimlik</span><h3>Kakao</h3><p>Yumshoq kakao ta'mi bilan iliq va shinam lahzalar.</p><div class="product-bottom"><span class="price">Tez orada</span><button class="add" type="button" data-id="cocoa" data-name="Kakao" aria-label="Kakaoni savatga qo'shish">Savatga <span aria-hidden="true">+</span></button></div></div>
+        </li>
+        <li class="product" data-category="special">
+          <div class="product-image"><img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=800&q=80" alt="Qaymoqli issiq shokolad" loading="lazy"></div>
+          <div class="product-info"><span class="product-category">Maxsus ichimlik</span><h3>Issiq shokolad</h3><p>Boy shokolad ta'mi — o'zingizni erkalash uchun ayni muddao.</p><div class="product-bottom"><span class="price">Tez orada</span><button class="add" type="button" data-id="hot-chocolate" data-name="Issiq shokolad" aria-label="Issiq shokoladni savatga qo'shish">Savatga <span aria-hidden="true">+</span></button></div></div>
+        </li>
+      </ul>
+      <p class="no-results" id="noResults" hidden>Bu qidiruv bo'yicha ichimlik topilmadi.</p>
+    </section>
+
+    <section class="about" id="haqimizda">
+      <div class="about-inner">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> Bizning hikoyamiz</p>
+          <h2>Yaxshi ta'm — yaxshi kunning bir qismi.</h2>
+        </div>
+        <div class="about-copy">
+          <p>Zarafshon Drinks oilaviy ish sifatida boshlangan. Bugun sevimli choylarimiz bilan birga kofe va turli ichimliklarni ham taqdim etamiz.</p>
+          <p>Har bir mahsulotimizda mehr, sifat va yaxshi taassurot ulashish istagi bor.</p>
+          <a class="text-link" href="#aloqa">Biz bilan bog'laning <span aria-hidden="true">↗</span></a>
         </div>
       </div>
+    </section>
 
-      <div class="hero-art" aria-hidden="true">
-        <div class="sun"></div>
-        <div class="leaf l1"></div>
-        <div class="leaf l2"></div>
+    <section class="section contact" id="aloqa">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> Biz har doim aloqadamiz</p><h2>Buyurtma yoki savol</h2></div>
+        <p class="section-intro">Ma'lumotlaringizni qoldiring, siz bilan bog'lanamiz.</p>
       </div>
-    </section>
-
-    <section class="section" id="mahsulotlar">
-      <h2>Bizning choylar</h2>
-
-      <ul class="products">
-
-        <li class="product">
-          <div>
-            <h3>Zarafshon yashil</h3>
-            <p>Yengil, o'tsimon ta'm. Ertalab uchun.</p>
-          </div>
-
-          <span class="price" data-price="45000">
-            45 000 so'm / 100 g
-          </span>
-
-          <button class="btn small add"
-            type="button"
-            data-id="green"
-            data-name="Zarafshon yashil"
-            data-price="45000">
-            Savatga qo'shish
-          </button>
-        </li>
-
-        <li class="product">
-          <div>
-            <h3>Qora tog' choyi</h3>
-            <p>Quyuq va to'q rang, sutsiz ichiladi.</p>
-          </div>
-
-          <span class="price" data-price="38000">
-            38 000 so'm / 100 g
-          </span>
-
-          <button class="btn small add"
-            type="button"
-            data-id="mountain-black"
-            data-name="Qora tog' choyi"
-            data-price="38000">
-            Savatga qo'shish
-          </button>
-        </li>
-
-        <li class="product">
-          <div>
-            <h3>Gulli aralashma</h3>
-            <p>Yasmin va na'matak bilan, oqshom uchun.</p>
-          </div>
-
-          <span class="price" data-price="52000">
-            52 000 so'm / 100 g
-          </span>
-
-          <button class="btn small add"
-            type="button"
-            data-id="flower"
-            data-name="Gulli aralashma"
-            data-price="52000">
-            Savatga qo'shish
-          </button>
-        </li>
-
-      </ul>
-    </section>
-
-    <section class="section about" id="haqimizda">
-      <h2>Biz haqimizda</h2>
-
-      <div class="about-grid">
-        <p>
-          Zarafshon Choy 2019-yilda oilaviy ish sifatida boshlangan.
-          Biz har bir partiyani o'zimiz tatib ko'ramiz va faqat
-          yoqqanini sotamiz.
-        </p>
-
-        <ul class="facts">
-          <li><b>12 ta</b> hamkor fermer</li>
-          <li><b>2 kun</b> ichida yetkazish</li>
-          <li><b>3 000+</b> doimiy mijoz</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="aloqa">
-      <h2>Buyurtma yoki savol</h2>
 
       <form class="form" id="form" novalidate>
-
         <label>
           Ismingiz
-          <input
-            type="text"
-            id="name"
-            name="name"
-            autocomplete="name"
-            aria-describedby="nameErr"
-            aria-invalid="false">
-
+          <input type="text" id="name" name="name" autocomplete="name" aria-describedby="nameErr" aria-invalid="false">
           <small class="error" id="nameErr" aria-live="polite"></small>
         </label>
-
         <label>
           Telefon raqamingiz
-          <input
-            type="tel"
-            id="phone"
-            name="phone"
-            autocomplete="tel"
-            inputmode="tel"
-            placeholder="+998 90 123 45 67"
-            aria-describedby="phoneHint phoneErr"
-            aria-invalid="false">
-
-          <small class="hint" id="phoneHint">
-            Masalan: +998 90 123 45 67
-          </small>
-
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+998 90 123 45 67" aria-describedby="phoneHint phoneErr" aria-invalid="false">
+          <small class="hint" id="phoneHint">Masalan: +998 90 123 45 67</small>
           <small class="error" id="phoneErr" aria-live="polite"></small>
         </label>
-
         <label>
           Xabar
-          <textarea
-            id="msg"
-            name="msg"
-            rows="4"
-            aria-label="Xabaringiz"></textarea>
+          <textarea id="msg" name="msg" rows="4" aria-label="Xabaringiz"></textarea>
         </label>
-
-        <button class="btn" id="submitBtn" type="submit">
-          Yuborish
-        </button>
-
+        <button class="btn submit-btn" id="submitBtn" type="submit">Yuborish <span aria-hidden="true">↗</span></button>
         <p class="success" id="status" role="status"></p>
-
       </form>
     </section>
-
   </main>
 
   <footer class="footer">
-    <p>
-      © <span id="year"></span> Zarafshon Choy.
-      Barcha huquqlar himoyalangan.
-    </p>
-
-    <p class="creator">
-      Designed &amp; Developed by
-      <strong>Sharipov Sanjar</strong>
-    </p>
+    <a class="logo footer-logo" href="#"><span class="logo-mark" aria-hidden="true">Z</span><span>Zarafshon <span class="logo-light">Drinks</span></span></a>
+    <p class="tagline">Har bir qultumda yangi taassurot</p>
+    <p class="copyright">© <span id="year"></span> Zarafshon Drinks. Barcha huquqlar himoyalangan.</p>
   </footer>
 
+  <div class="sr-only" id="live" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
 </html>

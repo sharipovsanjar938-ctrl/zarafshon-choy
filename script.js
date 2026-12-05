@@ -51,6 +51,58 @@ if (burger && nav) {
 }
 
 /* =========================
+   KATALOG FILTRLARI VA QIDIRUV
+========================= */
+
+const products = Array.from(document.querySelectorAll(".product"));
+const filterButtons = Array.from(document.querySelectorAll(".filter"));
+const productSearch = $("productSearch");
+const resultsCount = $("resultsCount");
+const noResults = $("noResults");
+let activeCategory = "all";
+
+function filterProducts() {
+  const query = productSearch ? productSearch.value.trim().toLocaleLowerCase() : "";
+  let visibleCount = 0;
+
+  products.forEach((product) => {
+    const categoryMatches =
+      activeCategory === "all" || product.dataset.category === activeCategory;
+    const textMatches = product.textContent.toLocaleLowerCase().includes(query);
+    const visible = categoryMatches && textMatches;
+
+    product.hidden = !visible;
+    if (visible) visibleCount += 1;
+  });
+
+  if (resultsCount) {
+    resultsCount.textContent = `${visibleCount} ta ichimlik`;
+  }
+
+  if (noResults) {
+    noResults.hidden = visibleCount > 0;
+  }
+}
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    activeCategory = button.dataset.filter || "all";
+
+    filterButtons.forEach((filterButton) => {
+      const selected = filterButton === button;
+      filterButton.classList.toggle("is-active", selected);
+      filterButton.setAttribute("aria-pressed", String(selected));
+    });
+
+    filterProducts();
+  });
+});
+
+if (productSearch) {
+  productSearch.addEventListener("input", filterProducts);
+}
+
+/* =========================
    SAVAT
 ========================= */
 
@@ -71,6 +123,13 @@ function renderCart(announce) {
 
   if (cartCount) {
     cartCount.textContent = total();
+  }
+
+  if (cartButton) {
+    cartButton.setAttribute(
+      "aria-label",
+      `Savat, mahsulotlar soni: ${total()}`
+    );
   }
 
   if (announce && live) {
@@ -214,11 +273,17 @@ if (form && submitBtn && fields.name && fields.phone) {
         body: JSON.stringify(order)
       });
 
-      const result = await response.json();
+      let result;
+
+      try {
+        result = await response.json();
+      } catch (error) {
+        throw new Error(`Server JSON javob bermadi (HTTP ${response.status}).`);
+      }
 
       if (!response.ok || !result.ok) {
         throw new Error(
-          result.error || "Buyurtma yuborilmadi"
+          result.error || `Buyurtma yuborilmadi (HTTP ${response.status}).`
         );
       }
 
@@ -232,10 +297,9 @@ if (form && submitBtn && fields.name && fields.phone) {
     } catch (error) {
       console.error("Buyurtma xatosi:", error);
 
-      say(
-        "Xatolik: buyurtma yuborilmadi. Qayta urinib ko'ring.",
-        true
-      );
+      const detail =
+        error instanceof Error ? error.message : "Noma'lum xatolik";
+      say(`Xatolik: ${detail}`, true);
 
     } finally {
       submitBtn.disabled = false;
